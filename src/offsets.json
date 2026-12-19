@@ -1,120 +1,958 @@
 {
   "meta": {
-    "patch": "26.20",
-    "timestamp": "0X6AC5F0E0",
-    "imagebase": "0X7FF69A1B0000",
+    "patch": "26.24",
+    "timestamp": "0X6B1A6C3C",
+    "imagebase": "0X7FF677C20000",
     "compiler": "Visual C++ · x64 PE",
-    "generated_by": "IDA Pro 9.4 · Sync & Verification Engine",
-    "description": "Essential verified core League of Legends x64 PE offsets."
+    "build": "16.24.846.9498 (Dec 10 2026/01:09:33) [PUBLIC] <Releases/16.24>",
+    "sha256": "4ff6af54acb89a6273989cf456ab8abf50aecd893f874cfa925a222224590eaf",
+    "generated_by": "IDA Pro 9.4 · Static Verification",
+    "description": "Verified core League of Legends x64 PE offsets, signatures, structs, and decode helpers."
   },
   "globals": [
     {
       "name": "LocalPlayer",
-      "rva": "0X1CC6FD8",
-      "pattern": "48 8B 1D ? ? ? ? 48 8B CE 48 89 35 ? ? ? ? 48 8B 06 FF 90 68 01 00 00"
+      "rva": "0X1CEB4E8",
+      "pattern": "48 89 35 ? ? ? ? 48 8B 06 FF 90 ? ? 00 00",
+      "description": "Local player object pointer (gPlayer_DONOTUSE)."
     },
     {
       "name": "HeroManager",
-      "rva": "0X1C88FB0",
-      "pattern": "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 89 0D ? ? ? ? 48 8D 05 ? ? ? ? 33 F6 48 89 01 48 8D 05 ? ? ? ? 48 89 71 08"
+      "rva": "0X1CAA0F0",
+      "pattern": "48 89 5C 24 ? 48 89 74 24 ? 57 48 83 EC 20 48 89 0D ? ? ? ? 48 8D 05 ? ? ? ? 33 F6 48 89 01 48 8D 05 ? ? ? ? 48 89 71 08",
+      "description": "Hero/champion manager pointer."
     },
     {
       "name": "MinionManager",
-      "rva": "0X1C8C440",
-      "pattern": "48 8B 0D ? ? ? ? 48 83 B8 C0 00 00 00 00"
+      "rva": "0X1CADAB0",
+      "pattern": "48 89 0D ? ? ? ? 48 8D 05 ? ? ? ? 33 D2 48 89 01 48 8D 05 ? ? ? ? 48 89 51 08 48 89 41 18 48 8B C1 48 89 51 10 48 89 51 20 C7 41 28 00 00 80 40",
+      "description": "Minion manager pointer."
     },
     {
       "name": "TurretManager",
-      "rva": "0X1C91BE0",
-      "pattern": "48 8B 0D ? ? ? ? 48 8D 4C 24 70"
-    },
-    {
-      "name": "ObjectManager",
-      "rva": "0X1C88FF0",
-      "pattern": "48 89 05 ? ? ? ? 48 8D 4B ? 48 89 70 08 48 89 70 10"
-    },
-    {
-      "name": "GameClient",
-      "rva": "0X1C8C428",
-      "pattern": "48 8B 05 ? ? ? ? 83 78 08 02 44 0F 44"
-    },
-    {
-      "name": "GameTime",
-      "rva": "0X1C95618",
-      "pattern": "F3 0F 5C 35 ? ? ? ? 0F 28 F8"
+      "rva": "0X1CB4130",
+      "pattern": "48 89 0D ? ? ? ? 48 8D 05 ? ? ? ? 33 D2 48 89 01 48 8B C1 48 89 51 08 48 89 51 10 89 51 18",
+      "description": "Turret manager pointer."
     },
     {
       "name": "ViewPort",
-      "rva": "0X1C8C418",
-      "pattern": "48 8B 35 ? ? ? ? 48 8D 4C 24 ? F3 0F 10 46"
+      "rva": "0X1CADA80",
+      "pattern": "48 8B 35 ? ? ? ? 48 8D 4C 24 ? F3 0F 10 46",
+      "description": "Viewport/camera manager pointer."
     },
     {
-      "name": "HudInstance",
-      "rva": "0X1C89020",
-      "pattern": "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8B 49 ? 48 8D"
+      "name": "MouseScreenVec2",
+      "rva": "0X1CADA88",
+      "pattern": "48 83 EC 28 48 8B 0D ? ? ? ? E8 ? ? ? ? 48 8B C8 48 83 C4 28 E9 ? ? ? ? CC CC CC CC 48 89 5C 24 18",
+      "description": "Mouse screen position/UI hit-test state."
     },
     {
-      "name": "NavGrid",
-      "rva": "0X1C8C3B0",
-      "pattern": "48 8B 05 ? ? ? ? 0F 28 DA"
+      "name": "UnderMouseObj",
+      "rva": "0X1CADCF0",
+      "pattern": "48 89 0D ? ? ? ? 48 8D 05 ? ? ? ? 48 89 01 33 D2 48 89 51 08",
+      "description": "Object currently under the mouse cursor."
+    },
+    {
+      "name": "ObjectManager",
+      "rva": "0X1CA9FA0",
+      "pattern": "48 89 0D ? ? ? ? 48 8D 05 ? ? ? ? 33 ED 48 89 01 89 69 0C 48 8B D9 89 69 14",
+      "description": "Object/handle manager singleton."
+    },
+    {
+      "name": "HandleManager",
+      "rva": "0X1CA9FA0",
+      "pattern": "FF 50 20 8B 54 24 ? 48 8B 0D ? ? ? ? E8 ? ? ? ? 33 FF 48 8B F0 48 85 C0 75 ? 8B DF EB ? 48 8B 00 48 8B CE FF 50 08",
+      "description": "Alias of ObjectManager; same global storage."
+    },
+    {
+      "name": "GameTime",
+      "rva": "0X1CA9FF0",
+      "pattern": "48 8B 0D ? ? ? ? 48 8B 49 10 E8 ? ? ? ? 48 8D 15 ? ? ? ? 48 8B CE 0F 28 F0 E8",
+      "description": "Game clock manager pointer (GameClock layout)."
     },
     {
       "name": "MissileManager",
-      "rva": "0X1C8C450",
-      "pattern": "48 8B 0D ? ? ? ? E9 ? ? ? ? 33 C0 C3 CC CC CC"
+      "rva": "0X1CADAC8",
+      "pattern": "41 8B 51 04 48 8B 0D ? ? ? ? E9 ? ? ? ? 33 C0 C3",
+      "description": "Missile manager pointer."
     },
     {
-      "name": "ChampionManager",
-      "rva": "0X1CAA520",
-      "pattern": "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8B 01 FF 50"
+      "name": "HudInstance",
+      "rva": "0X1CAA160",
+      "pattern": "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8B 49 ? 48 8D 57 ? E8",
+      "description": "HUD instance pointer."
+    },
+    {
+      "name": "ChatManager",
+      "rva": "0X1CC0120",
+      "pattern": "48 8B 05 ? ? ? ? 48 85 C0 74 ? 88 90",
+      "description": "Chat manager pointer."
+    },
+    {
+      "name": "NavGrid",
+      "rva": "0X1CADA00",
+      "pattern": "48 8B 05 ? ? ? ? 48 8B 50 ? 48 8B C1 48 89 11",
+      "description": "Navigation grid pointer."
+    },
+    {
+      "name": "GameClient",
+      "rva": "0X1CADA90",
+      "pattern": "48 8B 05 ? ? ? ? B9 00 40 00 00 BF 00 00 01 00",
+      "description": "Game client state pointer."
+    },
+    {
+      "name": "ChatClient",
+      "rva": "0X1CE7BB0",
+      "pattern": "48 8B 0D ? ? ? ? 48 85 C9 74 ? 48 8B 01 FF 50 78 84 C0 74 ? C6 43 09 01",
+      "description": "Chat client pointer."
+    },
+    {
+      "name": "ReplicationOverrideEnabled",
+      "rva": "0X1CB09E3",
+      "pattern": "80 3D ? ? ? ? 00 74 ? 48 8B 4B 18 48 8B 53 20 48 8B 01 FF 50 18 EB ? 48 8B C3 F3 0F 10 30 E8 ? ? ? ?",
+      "description": "Replicated level dispatch override byte."
+    },
+    {
+      "name": "DamageConfigRoot",
+      "rva": "0X1CCA128",
+      "pattern": "48 8B 05 ? ? ? ? C3 CC CC CC CC CC CC CC CC 48 8B 81 20 01 00 00",
+      "description": "Damage configuration root pointer."
+    },
+    {
+      "name": "NetworkClient",
+      "rva": "0X1CA9FC0",
+      "pattern": "48 8B 05 ? ? ? ? 0F B6 15 ? ? ? ? 48 85 C0 41 0F 95 C1",
+      "description": "Network client pointer used by RTT/ping getters."
+    },
+    {
+      "name": "NetworkConnectionSentinel",
+      "rva": "0X1CEF46C",
+      "pattern": "0F B6 15 ? ? ? ? 48 85 C0 41 0F 95 C1 48 85 C0 74 ? 44 0F B6 80 23 04 00 00 EB ? 44 0F B6 C2 44 3A C2 0F 84 ? ? ? ? 45 84 C9",
+      "description": "Network connection sentinel byte."
+    },
+    {
+      "name": "NetworkConnectionKeys",
+      "rva": "0X1CF0870",
+      "pattern": "48 8D 05 ? ? ? ? 48 8D 14 C9 48 8B CB",
+      "description": "Network connection key table."
+    },
+    {
+      "name": "EntityList",
+      "rva": "0X1CAA178",
+      "pattern": "48 8B 05 ? ? ? ? 48 69 D1 D8 01 00 00 8B B4 02 A0 00 00 00",
+      "description": "Entity list base; entry stride is 0x1D8."
+    },
+    {
+      "name": "NetInstance",
+      "rva": "0X1CAA000",
+      "pattern": "48 8B 0D ? ? ? ? 8B 5B 08 E8 ? ? ? ?",
+      "description": "Networking instance pointer."
     }
   ],
   "functions": [
     {
-      "name": "GetGoldRedirect",
-      "rva": "0X214870",
-      "pattern": "48 81 C1 ? ? ? ? E9 ? ? ? ? CC CC CC CC"
-    },
-    {
       "name": "TranslateString",
-      "rva": "0XF7F7B0",
-      "pattern": "40 53 48 83 EC ? 80 39 ? 48 8B C1 8B D1 74"
+      "rva": "0XF6A1F0",
+      "patterns": [
+        "40 53 48 83 EC 30 80 39 00 48 8B C1 8B D1"
+      ],
+      "description": "String translation helper."
     },
     {
-      "name": "CDSPush",
-      "rva": "0X238310"
+      "name": "CharacterDataStack__Push",
+      "rva": "0X3CAE90",
+      "patterns": [
+        "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 50 48 8B F2 48 8B F9 49 8B D0"
+      ],
+      "description": "Pushes a character data stack entry."
     },
     {
-      "name": "CDSUpdate",
-      "rva": "0X21C1E0"
+      "name": "CharacterDataStackUpdate",
+      "rva": "0X223920",
+      "patterns": [
+        "88 54 24 10 55 53 56 57 41 54 41 55 41 56"
+      ],
+      "description": "Character data stack update routine."
+    },
+    {
+      "name": "BuffManagerClient__OnBuffRemove",
+      "rva": "0X70C660",
+      "patterns": [
+        "40 53 57 41 57 48 83 EC 40 48 8B 41 20 41 8B D9"
+      ],
+      "description": "Buff manager client buff removal handler."
+    },
+    {
+      "name": "BuffManagerClient__OnBuffAdd",
+      "rva": "0X70BB30",
+      "patterns": [
+        "40 55 53 56 48 8D 6C 24 B9 48 81 EC E0 00 00 00"
+      ],
+      "description": "Buff manager client buff add handler."
+    },
+    {
+      "name": "GetPing",
+      "rva": "0X647110",
+      "patterns": [
+        "48 83 EC 28 0F B6 81 23 04 00 00 3A 05 ? ? ? ?"
+      ],
+      "description": "Returns connection ping/RTT data from NetworkClient."
+    },
+    {
+      "name": "GetAttackWindup",
+      "rva": "0X56F420",
+      "patterns": [
+        "48 89 5C 24 08 48 89 74 24 10 57 48 83 EC 60 48 8B 01 8B DA"
+      ],
+      "description": "Computes attack windup timing."
+    },
+    {
+      "name": "GetBoundingRadius",
+      "rva": "0X29F490",
+      "patterns": [
+        "40 53 48 83 EC 30 48 83 B9 30 36 00 00 00"
+      ],
+      "description": "Returns unit bounding/gameplay radius via CharacterData."
+    },
+    {
+      "name": "GetNextObject",
+      "rva": "0X53E9D0",
+      "patterns": [
+        "0F B7 42 20 44 8B 41 28 FF C0 41 3B C0 73 ?"
+      ],
+      "description": "Returns the next object handle from an object manager slot."
+    },
+    {
+      "name": "GetModelInstance",
+      "rva": "0X2C1E80",
+      "patterns": [
+        "48 89 5C 24 08 57 48 83 EC 20 48 8B DA 48 8B F9 8B 52 28"
+      ],
+      "description": "Returns the model instance for a character/object."
+    },
+    {
+      "name": "OnDoCast",
+      "rva": "0X75AE30",
+      "patterns": [
+        "40 56 57 48 83 EC 28 48 8B F2 48 8B F9 8B 51 08 48 3B D6 0F 84 ? ? ? ? 48 89 5C 24 40 48 89 6C 24 48 76 ? 48 69 EA B0 00 00 00"
+      ],
+      "description": "Spell cast dispatch callback."
+    },
+    {
+      "name": "PrintChat",
+      "rva": "0XF0B350",
+      "patterns": [
+        "40 53 55 56 57 41 54 41 55 41 56 48 83 EC 70 48 8B 05 ? ? ? ? 48 33 C4 48 89 44 24 60 4C 8B E1 0F 57 C0"
+      ],
+      "description": "Prints text to the in-game chat."
+    },
+    {
+      "name": "ProjectAndClip",
+      "rva": "0X112C440",
+      "patterns": [
+        "48 89 5C 24 08 57 48 83 EC 50 48 8B BC 24 80 00 00 00"
+      ],
+      "description": "Projects and clips a world position for rendering."
+    },
+    {
+      "name": "WorldToScreen",
+      "rva": "0X112C520",
+      "patterns": [
+        "48 83 EC 48 F3 0F 10 02 48 8D 41 08 F3 0F 10 4A 04"
+      ],
+      "description": "World-to-screen coordinate projection."
+    },
+    {
+      "name": "TransformVec3",
+      "rva": "0X112E3C0",
+      "patterns": [
+        "48 83 EC 38 48 8B 44 24 68 4C 8B D1 F3 0F 10 12"
+      ],
+      "description": "Transforms a Vec3 by a matrix."
+    },
+    {
+      "name": "SpellSlot__Cast",
+      "rva": "0X6D7090",
+      "patterns": [
+        "48 89 5C 24 08 57 48 83 EC 20 48 8B 01 0F B6 DA FF 90 98 00 00 00"
+      ],
+      "description": "Spell slot cast entry point."
+    },
+    {
+      "name": "SpellSlot__GetCooldown",
+      "rva": "0X702BE0",
+      "patterns": [
+        "40 53 48 83 EC 40 48 8B D9 0F 29 74 24 30 48 8B 0D ? ? ? ? 0F 29 7C 24 20"
+      ],
+      "description": "Reads spell slot cooldown state and resources."
+    },
+    {
+      "name": "GetSpellSlot",
+      "rva": "0X747900",
+      "patterns": [
+        "83 FA 3F 77 ? 48 63 C2 48 8B 84 C1 E0 0A 00 00"
+      ],
+      "description": "SpellBook::GetSpellSlot, bounds-checked slot lookup."
+    },
+    {
+      "name": "GraphicsPipelineD3D11_InitFromDesc",
+      "rva": "0X99A8F0",
+      "patterns": [
+        "48 89 5C 24 08 48 89 6C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 83 EC 20 48 89 51 28"
+      ],
+      "description": "Initializes a D3D11 graphics pipeline state from descriptor."
+    },
+    {
+      "name": "DistanceSq",
+      "rva": "0X22E6F0",
+      "patterns": [
+        "F3 0F 10 81 5C 02 00 00 F3 0F 10 89 BC 01 00 00"
+      ],
+      "description": "Squared distance helper."
+    },
+    {
+      "name": "CastSpellSafe",
+      "rva": "0X9E7C20",
+      "patterns": [
+        "40 57 41 54 48 83 EC 58 4C 8B E2 E8 ? ? ? ?"
+      ],
+      "description": "Safe spell cast helper."
+    },
+    {
+      "name": "CastSpellTarget",
+      "rva": "0X5391F0",
+      "patterns": [
+        "48 8B C4 48 89 50 10 48 89 48 08 55 56 41 54"
+      ],
+      "description": "Targeted spell cast helper."
+    },
+    {
+      "name": "IsDeadGetter",
+      "rva": "0X2AF6F0",
+      "patterns": [
+        "8B 41 A8 05 25 CA F0 6D C1 C8 1F 35 15 1D 3F 50"
+      ],
+      "description": "Native getter for Object+0x150 IsDeadEncrypted; use DecodeIsDead."
+    },
+    {
+      "name": "BuffManager__LookupActive",
+      "rva": "0X7026E0",
+      "patterns": [
+        "4C 8B 49 18 4C 8B 51 20 4D 3B CA 74 ? 0F 1F 00"
+      ],
+      "description": "Scans active buff entries; uses BuffEntry+0x40/+0x94."
+    },
+    {
+      "name": "BuffEntry__GetCount",
+      "rva": "0X702CA0",
+      "patterns": [
+        "8B 81 9C 00 00 00 C3 CC CC CC"
+      ],
+      "note": "Function is 7 bytes; trailing alignment padding is required for a unique signature.",
+      "description": "Returns BuffEntry+0x9C count."
+    },
+    {
+      "name": "AttackRangeGetter",
+      "rva": "0X29D4A0",
+      "patterns": [
+        "F3 0F 10 81 A4 3B 00 00 0F 57 C9 0F 2F C1"
+      ],
+      "description": "Returns raw Object+0xFD4 attack range."
+    },
+    {
+      "name": "ResistanceCalculation",
+      "rva": "0X56F810",
+      "patterns": [
+        "48 89 5C 24 10 48 89 74 24 18 48 89 7C 24 20 41 56 48 81 EC 80 00 00 00 8B 59 28"
+      ],
+      "description": "Resistance calculation reading DamageConfig and unit stats."
+    },
+    {
+      "name": "AttackSpeedGetter",
+      "rva": "0X56F520",
+      "patterns": [
+        "F3 0F 10 89 88 0F 00 00 E9 ? ? ? ?"
+      ],
+      "description": "Reads Object+0xF88 attack speed multiplier/mod."
+    },
+    {
+      "name": "TargetableToTeamGetter",
+      "rva": "0X2A2210",
+      "patterns": [
+        "40 53 48 83 EC 20 48 83 B9 B0 07 00 00 00"
+      ],
+      "description": "Reads Object+0x798 targetable-to-team flags."
+    },
+    {
+      "name": "TargetableFilter",
+      "rva": "0X2B16D0",
+      "patterns": [
+        "40 53 57 41 56 48 83 EC 20 48 8D B9 58 FE FF FF"
+      ],
+      "description": "Native targetable-to-team filter helper."
+    },
+    {
+      "name": "NavigationWrapperGetter",
+      "rva": "0X2A48A0",
+      "patterns": [
+        "48 8B 81 B8 37 00 00 BA E7 52 01 A6 48 33 C2 B9 DB 35 0F 92 48 05 35 05 03 12 48 35 87 82 31 16 48 C1 C8 3D 48 33 C1 48 2D 87 82 31 16"
+      ],
+      "description": "Reads and decrypts Object+0x37B8 navigation wrapper."
+    },
+    {
+      "name": "GameTimeSerializer",
+      "rva": "0X6B60B0",
+      "patterns": [
+        "48 89 6C 24 20 56 48 81 EC 60 01 00 00 48 8B 05 ? ? ? ?"
+      ],
+      "description": "Serializes game time; references GameTime at 0x6B620D."
+    }
+  ],
+  "decode_helpers": [
+    {
+      "name": "DecodeIsDead",
+      "rva": "0X2AF6F0",
+      "description": "Decodes uint32_t IsDeadEncrypted at Object+0x150 to bool."
+    },
+    {
+      "name": "DecodeBuffActiveState",
+      "rva": "0X7026E0",
+      "description": "Decodes BuffEntry+0x94 encoded active state."
+    },
+    {
+      "name": "DecryptBuffExpireTime",
+      "rva": "0X702CA0",
+      "description": "Decrypts BuffEntry+0x20 expire timestamp bits into a float."
+    },
+    {
+      "name": "DecodeUnitType",
+      "rva": "0X267B60",
+      "description": "Decodes uint32_t encoded UnitType flags at Object+0x3C."
+    },
+    {
+      "name": "IsTurretUnitType",
+      "description": "Convenience predicate: (DecodeUnitType(value) & 0xFF) == 0x42."
+    },
+    {
+      "name": "DecryptNavigationWrapper",
+      "rva": "0X2A48A0",
+      "description": "Decrypts encoded uint64_t navigation wrapper from Object+0x37B8."
+    },
+    {
+      "name": "DecodePathStopped",
+      "rva": "0X2B10F0",
+      "description": "Decodes Navigation+0x2FC encoded stopped/paused state."
     }
   ],
   "structs": {
     "GameObject": {
+      "namespace_aliases": [
+        "Object"
+      ],
+      "description": "Core object/unit layout.",
       "fields": {
-        "NetworkID": { "offset": "0X78", "type": "uint32_t" },
-        "Position": { "offset": "0X15C", "type": "Vec3" },
-        "Team": { "offset": "0X158", "type": "uint8_t" },
-        "Visible": { "offset": "0X208", "type": "bool" },
-        "Name": { "offset": "0X3890", "type": "char[16]" },
-        "AttackRange": { "offset": "0XFDC", "type": "float" },
-        "BuffManager": { "offset": "0X25E8", "type": "uintptr_t" },
-        "MinionType": { "offset": "0X4B39", "type": "uint8_t" },
-        "Health": { "offset": "0X910", "type": "float", "description": "Unencrypted raw float" },
-        "MaxHealth": { "offset": "0X938", "type": "float", "description": "Unencrypted raw float" },
-        "Shield": { "offset": "0X9B0", "type": "float", "description": "Unencrypted raw float" },
-        "MagicShield": { "offset": "0XA00", "type": "float", "description": "Unencrypted raw float" },
-        "HealthObf": { "offset": "0X930", "type": "uint64_t", "description": "Obfuscated data slot" },
-        "MaxHealthObf": { "offset": "0X958", "type": "uint64_t", "description": "Obfuscated data slot" },
-        "ShieldObf": { "offset": "0X9D0", "type": "uint64_t", "description": "Obfuscated data slot" },
-        "MagicShieldObf": { "offset": "0XA20", "type": "uint64_t", "description": "Obfuscated data slot" }
+        "Handle": { "offset": "0X20", "type": "uint32_t", "description": "Object handle." },
+        "NetworkID": { "offset": "0X78", "type": "uint32_t", "description": "Network/object ID." },
+        "IsDeadEncrypted": { "offset": "0X150", "type": "uint32_t", "description": "Encoded dead state; decode with DecodeIsDead." },
+        "Team": { "offset": "0X154", "type": "uint8_t", "description": "Team ID." },
+        "Position": { "offset": "0X158", "type": "Vec3", "description": "World position." },
+        "FogOfWar": { "offset": "0X1E0", "type": "uintptr_t", "description": "Visibility/fog-of-war component." },
+        "Visible": { "offset": "0X208", "type": "bool", "description": "Visible flag (FogOfWar+0x28)." },
+        "VisibleFlags": { "offset": "0X20C", "type": "uint32_t", "description": "Visibility flags (FogOfWar+0x2C)." },
+        "Visible1": { "offset": "0X208", "type": "bool", "description": "Alias of Visible." },
+        "Visible2": { "offset": "0X210", "type": "bool", "description": "Secondary visibility flag (FogOfWar+0x30)." },
+        "Mana": { "offset": "0X238", "type": "float", "description": "Primary resource (mPAR)." },
+        "MaxMana": { "offset": "0X260", "type": "float", "description": "Maximum primary resource (mMaxPAR)." },
+        "SAR": { "offset": "0X348", "type": "float", "description": "Secondary resource block." },
+        "MaxSAR": { "offset": "0X370", "type": "float", "description": "Maximum secondary resource." },
+        "TargetableToTeamFlags": { "offset": "0X798", "type": "uint32_t", "description": "1 enemy-only, 2 untargetable to enemies, 3 untargetable to all, 4 all." },
+        "Health": { "offset": "0X928", "type": "float", "description": "Raw health." },
+        "MaxHealth": { "offset": "0X950", "type": "float", "description": "Raw maximum health (Health+0x28)." },
+        "AllShield": { "offset": "0X9C8", "type": "float", "description": "Combined shield." },
+        "PhysicalShield": { "offset": "0X9F0", "type": "float", "description": "Physical shield." },
+        "MagicalShield": { "offset": "0XA18", "type": "float", "description": "Magical shield." },
+        "ChampSpecificHealth": { "offset": "0XA40", "type": "float", "description": "Champion-specific health resource." },
+        "SizeMultiplier": { "offset": "0XFA4", "type": "float", "description": "Gameplay size multiplier." },
+        "AttackRange": { "offset": "0XFD4", "type": "float", "description": "Attack range (getter 0x29D4A0)." },
+        "CharacterStats": { "offset": "0X1380", "type": "uintptr_t", "description": "Inline character stat block." },
+        "CharacterDataOwner": { "offset": "0X3630", "type": "uintptr_t", "description": "CharacterData owner pointer." },
+        "ModelScaleOverride": { "offset": "0X2430", "type": "float", "description": "Model scale override." },
+        "AttackSpeedScale": { "offset": "0XF64", "type": "float", "description": "Attack speed scale." },
+        "AttackSpeedMod": { "offset": "0XF88", "type": "float", "description": "Attack speed modifier." },
+        "AttackSpeedMultiplier": { "offset": "0XF88", "type": "float", "description": "Alias of AttackSpeedMod." },
+        "FlatAttackSpeedMod": { "offset": "0X1038", "type": "float", "description": "Flat attack speed modifier." },
+        "Armor": { "offset": "0XFB4", "type": "float", "description": "Armor." },
+        "BonusArmor": { "offset": "0XFB8", "type": "float", "description": "Bonus armor." },
+        "MagicResist": { "offset": "0XFBC", "type": "float", "description": "Magic resistance." },
+        "BonusMagicResist": { "offset": "0XFC0", "type": "float", "description": "Bonus magic resistance." },
+        "FlatArmorPenetration": { "offset": "0XE88", "type": "float", "description": "Flat armor penetration." },
+        "FlatMagicPenetration": { "offset": "0XE8C", "type": "float", "description": "Flat magic penetration." },
+        "PercentArmorPenetration": { "offset": "0XE90", "type": "float", "description": "Percent armor penetration multiplier." },
+        "PercentMagicPenetration": { "offset": "0XE94", "type": "float", "description": "Percent magic penetration multiplier." },
+        "PercentBonusArmorPenetration": { "offset": "0XE98", "type": "float", "description": "Percent bonus armor penetration." },
+        "PercentBonusMagicPenetration": { "offset": "0XE9C", "type": "float", "description": "Percent bonus magic penetration." },
+        "PhysicalLethality": { "offset": "0XEA8", "type": "float", "description": "Physical lethality." },
+        "MagicLethality": { "offset": "0XEAC", "type": "float", "description": "Magic lethality." },
+        "IsTargetable": { "offset": "0X10E0", "type": "bool", "description": "Targetable flag." },
+        "IsLocalPlayer": { "offset": "0X4AA0", "type": "bool", "description": "True when object is local player." },
+        "Name": { "offset": "0X38C8", "type": "char[64]", "description": "Internal model/champion name." },
+        "ParticleEncName": { "offset": "0X9A8", "type": "char[32]", "description": "Encoded particle name." },
+        "ParticleEncName2": { "offset": "0XA16", "type": "char[32]", "description": "Alternative encoded particle name." },
+        "ParticleName": { "offset": "0X45A8", "type": "char[64]", "description": "Particle object name." },
+        "ParticleXorKeyBase": { "offset": "0X29A8", "type": "uint64_t", "description": "Particle XOR key table." },
+        "ParticleXorKeyFlag": { "offset": "0X29BC", "type": "uint8_t", "description": "Particle XOR key ready flag." },
+        "ParticleXorKeyCount": { "offset": "0X29BD", "type": "uint8_t", "description": "Particle XOR key word count." },
+        "SpellBook": { "offset": "0X28E0", "type": "uintptr_t", "description": "Inline SpellBook." },
+        "BuffManager": { "offset": "0X2608", "type": "uintptr_t", "description": "Inline BuffManager." },
+        "Inventory": { "offset": "0X4120", "type": "uintptr_t", "description": "Embedded Inventory." },
+        "Level": { "offset": "0X40B8", "type": "uint32_t", "description": "Level property value." },
+        "LevelProvider": { "offset": "0X40D0", "type": "uintptr_t", "description": "Optional level provider." }
+      },
+      "aliases": {
+        "oPosition": "Position",
+        "oTeamID": "Team",
+        "oHealth": "Health",
+        "oMaxHealth": "MaxHealth",
+        "oName": "Name",
+        "oAttackRange": "AttackRange",
+        "oVisible": "Visible",
+        "oNetworkID": "NetworkID",
+        "oNetId": "NetworkID",
+        "oDead": "IsDeadEncrypted",
+        "Shield": "AllShield",
+        "MagicShield": "MagicalShield"
+      }
+    },
+    "CursorPick": {
+      "description": "Mouse cursor picking state offsets.",
+      "fields": {
+        "CachedState": { "offset": "0X18", "type": "uintptr_t" }
+      }
+    },
+    "DamageConfig": {
+      "description": "Damage configuration offsets.",
+      "fields": {
+        "Config": { "offset": "0X1C8", "type": "uintptr_t" },
+        "LethalityScaling": { "offset": "0X14", "type": "float", "description": "Lethality scaling used by ResistanceCalculation." }
+      }
+    },
+    "GameClock": {
+      "description": "Game clock layout.",
+      "fields": {
+        "Slot": { "offset": "0X8", "type": "uintptr_t" },
+        "ActiveClock": { "offset": "0X10", "type": "uintptr_t" },
+        "EntryTable": { "offset": "0X30", "type": "uintptr_t" },
+        "EntryStride": { "offset": "0X80", "type": "uintptr_t" },
+        "SecondsPerTick": { "offset": "1e-7", "type": "double" }
+      }
+    },
+    "NetworkClient": {
+      "description": "Network client layout.",
+      "fields": {
+        "MetricsMap": { "offset": "0XC8", "type": "uintptr_t" },
+        "ConnectionKeyStride": { "offset": "0X120", "type": "uintptr_t" },
+        "RttSend": { "offset": "0X148", "type": "double" },
+        "RttReceive": { "offset": "0X158", "type": "double" },
+        "ConnectionIndex": { "offset": "0X423", "type": "uint8_t" }
+      }
+    },
+    "HudInstance": {
+      "description": "HUD instance layout.",
+      "fields": {
+        "SubUIController": { "offset": "0X18", "type": "uintptr_t" },
+        "UIRootContainer": { "offset": "0X28", "type": "uintptr_t" },
+        "ChatClient": { "offset": "0X60", "type": "uintptr_t" },
+        "ActiveFocusedUI": { "offset": "0X68", "type": "uintptr_t" }
+      }
+    },
+    "ChatClient": {
+      "description": "Chat client layout.",
+      "fields": {
+        "IsOpen": { "offset": "0X671", "type": "uint8_t" }
+      }
+    },
+    "Camera": {
+      "description": "Camera manager/entity layout.",
+      "fields": {
+        "CamPos": { "offset": "0X0", "type": "Vec3" },
+        "ViewMatrix": { "offset": "0X1E4", "type": "float[16]" },
+        "ProjMatrix": { "offset": "0X224", "type": "float[16]" },
+        "CamEntOffset": { "offset": "0X308", "type": "uintptr_t" },
+        "ViewportRect": { "offset": "0X310", "type": "int[4]" }
+      }
+    },
+    "MouseScreen": {
+      "description": "Mouse screen UI hit-test offsets.",
+      "fields": {
+        "ClickedComponentBox": { "offset": "0X20", "type": "uintptr_t" },
+        "HitlistManager": { "offset": "0X518", "type": "uintptr_t" }
+      }
+    },
+    "ShopController": {
+      "description": "Shop controller layout.",
+      "fields": {
+        "WindowComponent": { "offset": "0X10", "type": "uintptr_t" },
+        "DisplayedItemCount": { "offset": "0X18", "type": "uint32_t" },
+        "ItemButtonArray": { "offset": "0X20", "type": "uintptr_t" },
+        "MaxItemCapacity": { "offset": "0X28", "type": "uint32_t" },
+        "SelectedItemIndex": { "offset": "0X30", "type": "int32_t" },
+        "ResultsGridList": { "offset": "0X358", "type": "uintptr_t" }
+      }
+    },
+    "ShopItemButton": {
+      "description": "Shop item button layout and vtable indices.",
+      "fields": {
+        "BoundItemData": { "offset": "0X20", "type": "uintptr_t" },
+        "VTableBindItem": { "offset": "0X138", "type": "uintptr_t" },
+        "VTableSetVisible": { "offset": "0X170", "type": "uintptr_t" },
+        "VTableSelectSlot": { "offset": "0X178", "type": "uintptr_t" }
+      }
+    },
+    "CharacterData": {
+      "description": "CharacterData layout.",
+      "fields": {
+        "Resource": { "offset": "0X28", "type": "uintptr_t" },
+        "GameplayRadius": { "offset": "0X618", "type": "float" }
+      }
+    },
+    "Inventory": {
+      "description": "Inventory layout.",
+      "fields": {
+        "Slots": { "offset": "0X40", "type": "uintptr_t", "description": "InventorySlot* array." }
+      }
+    },
+    "InventorySlot": {
+      "description": "Inventory slot layout.",
+      "fields": {
+        "Stacks": { "offset": "0X0", "type": "uint8_t" },
+        "ItemInstance": { "offset": "0X10", "type": "uintptr_t" }
+      }
+    },
+    "ItemInstance": {
+      "description": "Item instance layout.",
+      "fields": {
+        "ItemData": { "offset": "0X30", "type": "uintptr_t" }
+      }
+    },
+    "ItemData": {
+      "description": "Item data layout.",
+      "fields": {
+        "ItemID": { "offset": "0XB4", "type": "uint32_t" },
+        "Name": { "offset": "0X5D8", "type": "uintptr_t" }
+      }
+    },
+    "UnitType": {
+      "description": "Encoded unit type layout and class constants.",
+      "fields": {
+        "EncryptedFlags": { "offset": "0X3C", "type": "uint32_t", "description": "Encoded flags decoded with DecodeUnitType." },
+        "ClassMask": { "offset": "0XFF", "type": "uint32_t" },
+        "TurretClass": { "offset": "0X42", "type": "uint32_t" }
+      }
+    },
+    "ComputedStats": {
+      "description": "Computed stat offsets relative to the unit; computed block starts at +0xD40.",
+      "fields": {
+        "Block": { "offset": "0XD40", "type": "uintptr_t" },
+        "BlockSize": { "offset": "0X2A0", "type": "size_t" },
+        "AbilityHasteBase": { "offset": "0XDA0", "type": "float" },
+        "AbilityHasteScale": { "offset": "0XDA4", "type": "float" },
+        "FlatBonusAD": { "offset": "0XEE8", "type": "float" },
+        "PercentAD": { "offset": "0XEEC", "type": "float" },
+        "PercentAD2": { "offset": "0XEF0", "type": "float" },
+        "PercentBaseAD": { "offset": "0XEF4", "type": "float" },
+        "FlatAP": { "offset": "0XEF8", "type": "float" },
+        "PercentAP": { "offset": "0XEFC", "type": "float" },
+        "BaseAD": { "offset": "0XF8C", "type": "float" },
+        "BaseAP": { "offset": "0XF9C", "type": "float" },
+        "MoveSpeed": { "offset": "0XFCC", "type": "float" }
+      }
+    },
+    "ObjectManager": {
+      "description": "ObjectManager intrusive tree layout.",
+      "fields": {
+        "NodeLeft": { "offset": "0X0", "type": "uintptr_t" },
+        "TreeRoot": { "offset": "0X8", "type": "uintptr_t" },
+        "NodeRight": { "offset": "0X10", "type": "uintptr_t" },
+        "NodeIsNil": { "offset": "0X19", "type": "uint8_t" },
+        "NodeValue": { "offset": "0X28", "type": "uintptr_t" },
+        "TreeHead": { "offset": "0X38", "type": "uintptr_t" }
+      }
+    },
+    "BuffManager": {
+      "description": "BuffManager vector layout.",
+      "fields": {
+        "ArrayStart": { "offset": "0X18", "type": "uintptr_t" },
+        "ArrayEnd": { "offset": "0X20", "type": "uintptr_t" }
+      }
+    },
+    "BuffEntry": {
+      "description": "Buff entry layout.",
+      "fields": {
+        "Script": { "offset": "0X10", "type": "uintptr_t" },
+        "StartTime": { "offset": "0X18", "type": "float" },
+        "ExpireTime": { "offset": "0X20", "type": "uint32_t", "description": "Decrypt with DecryptBuffExpireTime." },
+        "ActiveCount": { "offset": "0X40", "type": "uint32_t" },
+        "ActiveState": { "offset": "0X94", "type": "uint32_t", "description": "Decode with DecodeBuffActiveState." },
+        "Count": { "offset": "0X9C", "type": "uint32_t" }
+      }
+    },
+    "BuffScript": {
+      "description": "Buff script layout.",
+      "fields": {
+        "BuffName": { "offset": "0X60", "type": "uintptr_t" }
       }
     },
     "Manager": {
+      "description": "Shared manager list layout.",
       "fields": {
         "List": { "offset": "0X8", "type": "uintptr_t" },
         "Count": { "offset": "0X10", "type": "uint32_t" }
       }
+    },
+    "HeroManager": {
+      "description": "Hero manager layout.",
+      "fields": {
+        "List": { "offset": "0X8", "type": "uintptr_t" },
+        "Count": { "offset": "0X10", "type": "uint32_t" }
+      }
+    },
+    "MinionManager": {
+      "description": "Minion manager layout.",
+      "fields": {
+        "List": { "offset": "0X8", "type": "uintptr_t" },
+        "Count": { "offset": "0X10", "type": "uint32_t" }
+      }
+    },
+    "TurretManager": {
+      "description": "Turret manager layout.",
+      "fields": {
+        "List": { "offset": "0X8", "type": "uintptr_t" },
+        "Count": { "offset": "0X10", "type": "uint32_t" }
+      }
+    },
+    "SpellBook": {
+      "description": "Spell book layout.",
+      "fields": {
+        "ActiveSpellCast": { "offset": "0X38", "type": "uintptr_t" },
+        "DelayPct": { "offset": "0X308", "type": "float" },
+        "SpellSlots": { "offset": "0XAE0", "type": "uintptr_t", "description": "Array of 64 SpellSlot pointers." },
+        "LastCastTime": { "offset": "0XF10", "type": "float" },
+        "LastCastSlot": { "offset": "0XF18", "type": "int32_t" }
+      }
+    },
+    "SpellInstance": {
+      "description": "Spell instance layout.",
+      "fields": {
+        "CastInfo": { "offset": "0X8", "type": "uintptr_t" },
+        "ReleaseTime": { "offset": "0X1CC", "type": "float" }
+      }
+    },
+    "SpellCastInfo": {
+      "description": "Spell cast info layout.",
+      "fields": {
+        "SpellData": { "offset": "0X8", "type": "uintptr_t" },
+        "SpellName": { "offset": "0X20", "type": "uintptr_t" },
+        "StartPosition": { "offset": "0XE8", "type": "Vec3" },
+        "CastPosition": { "offset": "0XF0", "type": "Vec3", "description": "Legacy cast position slot." },
+        "EndPosition": { "offset": "0XF4", "type": "Vec3" },
+        "TargetPosition": { "offset": "0XFC", "type": "Vec3" },
+        "TargetPosition2": { "offset": "0X108", "type": "Vec3" },
+        "Targets": { "offset": "0X128", "type": "uintptr_t" },
+        "TargetCount": { "offset": "0X130", "type": "uint32_t" },
+        "CastDelay": { "offset": "0X138", "type": "float" },
+        "Delay": { "offset": "0X13C", "type": "float" },
+        "SpellSlotID": { "offset": "0X178", "type": "int32_t" }
+      }
+    },
+    "SpellSlot": {
+      "description": "Individual spell slot layout.",
+      "fields": {
+        "CostFlat": { "offset": "0X20", "type": "float" },
+        "CostPercent": { "offset": "0X24", "type": "float" },
+        "Level": { "offset": "0X28", "type": "int32_t" },
+        "CooldownExpire": { "offset": "0X38", "type": "float" },
+        "CastStartTime": { "offset": "0X40", "type": "float" },
+        "Ammo": { "offset": "0X5C", "type": "uint32_t" },
+        "EncodedAmmo": { "offset": "0X64", "type": "uint32_t" },
+        "MaxAmmoOverride": { "offset": "0X6C", "type": "uint32_t" },
+        "SecondaryExpire": { "offset": "0X70", "type": "float" },
+        "TotalCooldown": { "offset": "0X80", "type": "float" },
+        "CastStartTimeSecondary": { "offset": "0X80", "type": "float" },
+        "SlotID": { "offset": "0XF4", "type": "int32_t" },
+        "SpellData": { "offset": "0X138", "type": "uintptr_t" }
+      }
+    },
+    "SpellData": {
+      "description": "Spell data layout.",
+      "fields": {
+        "SpellName": { "offset": "0X28", "type": "uintptr_t" },
+        "SpellInfo": { "offset": "0X70", "type": "uintptr_t" }
+      }
+    },
+    "SpellDataResource": {
+      "description": "Spell data resource layout.",
+      "fields": {
+        "Flags": { "offset": "0X10", "type": "uint32_t" },
+        "AffectsTypeFlags": { "offset": "0X14", "type": "uint32_t" },
+        "EffectAmounts": { "offset": "0XC0", "type": "float[10][7]", "description": "Seven-level effect amounts." },
+        "EffectAmountStride": { "offset": "0X1C", "type": "uintptr_t" },
+        "EffectAmountCount": { "offset": "0XA", "type": "uint32_t" },
+        "ConsideredAsAutoAttack": { "offset": "0X3CC", "type": "uint8_t" },
+        "CastConeAngle": { "offset": "0X3D8", "type": "float" },
+        "CastConeDistance": { "offset": "0X3DC", "type": "float" },
+        "MissileSpec": { "offset": "0X3E8", "type": "uintptr_t" },
+        "CastType": { "offset": "0X3F0", "type": "uint32_t" },
+        "CastFrame": { "offset": "0X3F4", "type": "float" },
+        "MissileSpeed": { "offset": "0X3F8", "type": "float" },
+        "LineWidth": { "offset": "0X448", "type": "float" },
+        "TargetingTypeData": { "offset": "0X630", "type": "uintptr_t" },
+        "BaseCost": { "offset": "0X6D8", "type": "float[7]" },
+        "CooldownTime": { "offset": "0X708", "type": "float[7]" },
+        "CastRange": { "offset": "0X778", "type": "float[7]" },
+        "CastRangeDisplayOverride": { "offset": "0X7B0", "type": "float[7]" },
+        "CastRadius": { "offset": "0X7CC", "type": "float[7]" },
+        "CastRadiusSecondary": { "offset": "0X7E8", "type": "float[7]" },
+        "MaxAmmo": { "offset": "0X808", "type": "uint32_t" },
+        "Size": { "offset": "0X860", "type": "size_t" }
+      },
+      "aliases": {
+        "mLineWidth": "LineWidth"
+      }
+    },
+    "SpellTargetingVtableRVA": {
+      "description": "TargetingTypeData subclass vtable RVAs; slot +0x20 returns targeting enum.",
+      "fields": {
+        "Self": { "offset": "0X18E56A0", "type": "uintptr_t" },
+        "Target": { "offset": "0X18E56D0", "type": "uintptr_t" },
+        "Area": { "offset": "0X18E5700", "type": "uintptr_t" },
+        "AreaAoe": { "offset": "0X18E5730", "type": "uintptr_t" },
+        "Cone": { "offset": "0X18E5760", "type": "uintptr_t" },
+        "SelfAoe": { "offset": "0X18E5790", "type": "uintptr_t" },
+        "TargetOrLocation": { "offset": "0X18E57C0", "type": "uintptr_t" },
+        "Location": { "offset": "0X18E57F0", "type": "uintptr_t" },
+        "Direction": { "offset": "0X18E5820", "type": "uintptr_t" },
+        "DirectionAlt": { "offset": "0X18E5850", "type": "uintptr_t" },
+        "DragDirection": { "offset": "0X18E5880", "type": "uintptr_t" },
+        "LineTargetToCaster": { "offset": "0X18E58B0", "type": "uintptr_t" },
+        "AreaClamped": { "offset": "0X18E58E0", "type": "uintptr_t" },
+        "LocationClamped": { "offset": "0X18E5910", "type": "uintptr_t" },
+        "TerrainLocation": { "offset": "0X18E5940", "type": "uintptr_t" },
+        "TerrainType": { "offset": "0X18E5970", "type": "uintptr_t" },
+        "WallDetection": { "offset": "0X18E59A0", "type": "uintptr_t" },
+        "SubType11": { "offset": "0X18E59D0", "type": "uintptr_t" },
+        "SubType13": { "offset": "0X18E5A00", "type": "uintptr_t" }
+      }
+    },
+    "MissileSpecification": {
+      "description": "Missile specification layout.",
+      "fields": {
+        "Size": { "offset": "0X58", "type": "size_t" },
+        "MissileWidth": { "offset": "0X8", "type": "float" },
+        "MovementComponent": { "offset": "0X10", "type": "uintptr_t" }
+      }
+    },
+    "MissileMovementSpec": {
+      "description": "Shared missile movement specification prefix.",
+      "fields": {
+        "Size": { "offset": "0X50", "type": "size_t" },
+        "TracksTarget": { "offset": "0XA", "type": "bool" },
+        "StartDelay": { "offset": "0X28", "type": "float" }
+      }
+    },
+    "MissileMovementVtableRVA": {
+      "description": "Missile movement subclass constructor/vtable RVAs.",
+      "fields": {
+        "FixedSpeed": { "offset": "0X18E1208", "type": "uintptr_t" },
+        "FixedTime": { "offset": "0X192F210", "type": "uintptr_t" },
+        "Accelerating": { "offset": "0X192F1B0", "type": "uintptr_t" },
+        "AcceleratingB26E7D7D": { "offset": "0X192F1E0", "type": "uintptr_t" }
+      }
+    },
+    "AIMgr": {
+      "description": "AI manager/movement layout.",
+      "fields": {
+        "ServerPos": { "offset": "0X8", "type": "Vec3" },
+        "WrapperAIMgr": { "offset": "0X28", "type": "uintptr_t" },
+        "IsDashing": { "offset": "0X120", "type": "bool" },
+        "IsMoving": { "offset": "0X31C", "type": "bool" },
+        "Component": { "offset": "0X4060", "type": "uintptr_t", "description": "AI manager component from Object." }
+      }
+    },
+    "Navigation": {
+      "description": "Path controller/navigation layout. Offsets are relative to the decrypted virtual base.",
+      "fields": {
+        "WrapperToPC": { "offset": "0X10", "type": "uintptr_t" },
+        "MoveSpeed": { "offset": "0X2F8", "type": "float" },
+        "EncryptedStopped": { "offset": "0X2FC", "type": "uint32_t", "description": "Decode with DecodePathStopped." },
+        "TimedDash": { "offset": "0X300", "type": "uint8_t" },
+        "CurrentWaypoint": { "offset": "0X308", "type": "uintptr_t" },
+        "RouteStart": { "offset": "0X318", "type": "Vec3" },
+        "EndPos": { "offset": "0X324", "type": "Vec3" },
+        "WaypointArray": { "offset": "0X330", "type": "uintptr_t" },
+        "WaypointCount": { "offset": "0X338", "type": "uint32_t" },
+        "WaypointCapacity": { "offset": "0X33C", "type": "uint32_t" },
+        "ForcedRoute": { "offset": "0X342", "type": "uint8_t" },
+        "RouteSpeedOverride": { "offset": "0X348", "type": "float" },
+        "ServerPos": { "offset": "0X45C", "type": "Vec3" },
+        "StepDelta": { "offset": "0X468", "type": "Vec3" },
+        "EncryptedWrapper": { "offset": "0X37B8", "type": "uint64_t", "description": "On Object; decrypt with DecryptNavigationWrapper." },
+        "DecryptXor1": { "offset": "0XA60152E7", "type": "uint64_t" },
+        "DecryptAdd": { "offset": "0X12030535", "type": "uint64_t" },
+        "DecryptXor2": { "offset": "0X16318287", "type": "uint64_t" },
+        "DecryptRor": { "offset": "0X3D", "type": "uint8_t" },
+        "DecryptXor3": { "offset": "0X920F35DB", "type": "uint64_t" }
+      }
+    },
+    "MissileManager": {
+      "description": "Missile manager layout; native projectile enumeration uses TreeHead.",
+      "fields": {
+        "TreeHead": { "offset": "0X8", "type": "uintptr_t" },
+        "List": { "offset": "0X18", "type": "uintptr_t" },
+        "Count": { "offset": "0X20", "type": "uint32_t" },
+        "ActiveMissileMap": { "offset": "0X48", "type": "uintptr_t" },
+        "ActiveMissileCount": { "offset": "0X50", "type": "uint32_t" },
+        "LocalMissileMap": { "offset": "0X58", "type": "uintptr_t" }
+      }
+    },
+    "MissileClient": {
+      "description": "Missile client layout.",
+      "fields": {
+        "SpellCastData": { "offset": "0X1C0", "type": "uintptr_t", "description": "Inline SpellCastInfo base." },
+        "SpellData": { "offset": "0X1C8", "type": "uintptr_t" },
+        "SpellName": { "offset": "0X1E0", "type": "uintptr_t" },
+        "CasterHandle": { "offset": "0X268", "type": "uint32_t" },
+        "StartPos": { "offset": "0X2A8", "type": "Vec3" },
+        "CastPos": { "offset": "0X2B0", "type": "Vec3" },
+        "EndPos": { "offset": "0X2B4", "type": "Vec3" },
+        "TargetList": { "offset": "0X2E8", "type": "uintptr_t" },
+        "TargetCount": { "offset": "0X2F0", "type": "uint32_t" },
+        "MovementPtr": { "offset": "0X420", "type": "uintptr_t" }
+      }
+    },
+    "StdString": {
+      "description": "MSVC std::string layout.",
+      "fields": {
+        "Data": { "offset": "0X0", "type": "uintptr_t" },
+        "Length": { "offset": "0X10", "type": "uint64_t" },
+        "Capacity": { "offset": "0X18", "type": "uint64_t" }
+      }
+    }
+  },
+  "misc": {
+    "EntityListStride": {
+      "offset": "0X1D8",
+      "type": "uintptr_t",
+      "description": "Verified at 0x249CB5 (imul rdx, 1D8h)."
+    },
+    "SpellSlotMaxIndex": {
+      "offset": "0X3F",
+      "type": "uint32_t",
+      "description": "GetSpellSlot bounds check max index (63)."
+    },
+    "DecodeIsDeadField": {
+      "offset": "0X150",
+      "type": "uint32_t",
+      "description": "Object+0x1A8-0x58; getter reads [rcx-0x58] with rcx=Object+0x1A8."
     }
   }
 }
